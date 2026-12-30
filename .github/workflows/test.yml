@@ -18,14 +18,12 @@ jobs:
       HOMEBREW_NO_ANALYTICS: "1"
     steps:
       - uses: actions/checkout@v7
+      # Links this checkout as the tap liam-g/tap, and trusts it.
       - uses: Homebrew/actions/setup-homebrew@main
-      - name: Use this checkout as the tap
-        run: |
-          tap="$(brew --repository)/Library/Taps/liam-g/homebrew-tap"
-          mkdir -p "$(dirname "$tap")"
-          rm -rf "$tap"
-          cp -R "$GITHUB_WORKSPACE" "$tap"
-      - run: brew style liam-g/tap
+      - run: brew style liam-g/tap/noirspect
       - run: brew audit --strict --online liam-g/tap/noirspect
-      - run: brew install liam-g/tap/noirspect
+      - name: Install as a user does, without trusting the tap first
+        run: |
+          brew untrust liam-g/tap
+          brew install liam-g/tap/noirspect
       - run: brew test --verbose liam-g/tap/noirspect
