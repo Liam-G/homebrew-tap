@@ -23,7 +23,6 @@ cat > Formula/noirspect.rb <<RUBY
 class Noirspect < Formula
   desc "Static analyzer for under-constrained values in Noir zero-knowledge circuits"
   homepage "https://github.com/$repo"
-  version "${tag#v}"
   license "MIT"
 
   on_macos do

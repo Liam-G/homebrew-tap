@@ -1,7 +1,6 @@
 class Noirspect < Formula
   desc "Static analyzer for under-constrained values in Noir zero-knowledge circuits"
   homepage "https://github.com/Liam-G/noirspect"
-  version "0.4.1"
   license "MIT"
 
   on_macos do
